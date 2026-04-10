@@ -1,0 +1,47 @@
+# AgentFlow — Configuration Template
+# Copy this file to config.yaml and adjust the commands to match your setup.
+#
+#   cp config.example.yaml config.yaml
+#
+# Each agent's `command` field is the shell command used to invoke that CLI.
+# {prompt_file}  — path to a temp file containing the prompt text (always present)
+# {output_file}  — path where the agent should write its response (optional)
+#
+# Authentication is handled by each CLI tool itself (not here).
+# See the README for how to log in to each CLI before running AgentFlow.
+
+agents:
+  claude:
+    name: "Claude Code"
+    role: "Top-level design and final analysis"
+    # Tested working command (claude --print reads from stdin):
+    command: "claude --print < {prompt_file}"
+    timeout: 300
+    mock: false
+    mock_response: "## Design\nThis is a mock Claude response."
+
+  codex:
+    name: "Codex"
+    role: "Code framework implementation"
+    # codex exec runs non-interactively; -o writes the final reply to a file.
+    # --skip-git-repo-check allows running outside a git repository.
+    command: "codex exec --skip-git-repo-check -o {output_file} - < {prompt_file}"
+    timeout: 300
+    mock: false
+    mock_response: "```html\n<!-- Mock Codex output -->\n```"
+
+  gemini:
+    name: "Gemini CLI"
+    role: "Experiment review, validation, and scheduling"
+    # gemini reads from stdin by default:
+    command: "gemini < {prompt_file}"
+    timeout: 300
+    mock: false
+    mock_response: "APPROVED\nCode meets all requirements."
+
+pipeline:
+  # Maximum number of Gemini-review → Codex-fix cycles before giving up
+  max_review_iterations: 5
+  interactive_confirm: false
+  shared_dir: "shared"
+  logs_dir: "logs"

@@ -1,0 +1,22 @@
+# Minimal test task — good for verifying the pipeline works before running sokoban
+name: "Hello World Web Page"
+
+description: |
+  Create a single HTML file that displays "Hello, AgentFlow!" in large centered text.
+  Add a button that changes the text color randomly when clicked.
+
+requirements:
+  - "Single HTML file, no external dependencies"
+  - "Text 'Hello, AgentFlow!' visible on load"
+  - "Button labeled 'Change Color'"
+  - "Clicking button changes text to a random color"
+
+acceptance_criteria:
+  - "index.html opens without errors"
+  - "Hello AgentFlow text is visible and centered"
+  - "Button exists on page"
+  - "Clicking button visibly changes text color"
+
+output:
+  main_file: "index.html"
+  description: "Open index.html in browser"

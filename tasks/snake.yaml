@@ -1,0 +1,39 @@
+# Task: Snake Web Game (贪吃蛇)
+name: "Snake Web Game"
+
+description: |
+  Build a complete, playable Snake game that runs in a browser.
+  Single self-contained HTML file with embedded CSS and JS.
+  No build tools, no npm, no external dependencies — open index.html and play.
+
+requirements:
+  - "Single-file HTML: all CSS and JS embedded, no external dependencies"
+  - "HTML5 Canvas rendering, grid-based movement"
+  - "Snake grows by 1 cell each time it eats food"
+  - "Arrow key controls (also WASD)"
+  - "Food spawns randomly on empty cells"
+  - "Collision detection: wall collision and self-collision end the game"
+  - "Score displayed: increments by 10 each food eaten"
+  - "High score tracked in localStorage and displayed"
+  - "Speed increases gradually as score goes up"
+  - "Game over screen with final score and restart button"
+  - "Pause/resume with Space key"
+  - "Smooth visual style: rounded snake segments, glowing food"
+
+acceptance_criteria:
+  - "index.html opens in browser without errors"
+  - "Snake moves continuously in current direction"
+  - "Arrow keys and WASD change direction (no 180-degree reversal)"
+  - "Snake grows when it eats food"
+  - "Food disappears and reappears elsewhere after being eaten"
+  - "Game over triggered by wall or self collision"
+  - "Score increments correctly"
+  - "High score persists after page refresh (localStorage)"
+  - "Speed visibly increases as score rises"
+  - "Space key pauses and resumes the game"
+  - "Restart button on game over screen works"
+  - "No JavaScript errors in browser console"
+
+output:
+  main_file: "index.html"
+  description: "Open index.html in browser to play"

@@ -1,0 +1,45 @@
+# Task: Sokoban (推箱子) Web Game
+# This file defines what Claude, Codex, and Gemini are told about the task.
+
+name: "Sokoban Web Game"
+
+description: |
+  Build a complete, playable Sokoban (推箱子) puzzle game that runs in a browser.
+  The game should be a single self-contained HTML file (with embedded CSS and JS).
+  No build tools, no npm, no external CDN dependencies — open index.html and play.
+
+# These requirements are injected into Claude's design prompt
+# and into Gemini's review criteria.
+requirements:
+  - "Single-file HTML: all CSS and JS embedded, no external dependencies"
+  - "Tile-based grid rendering using HTML5 Canvas"
+  - "Game entities: wall (#), floor (space), player (@), box (o), target (.)"
+  - "At least 3 built-in levels of increasing difficulty"
+  - "Arrow key controls for player movement"
+  - "Push logic: player pushes box only if cell behind box is empty floor/target"
+  - "Win detection: all boxes on targets triggers a win message"
+  - "Move counter displayed on screen"
+  - "Undo last move (U key or button)"
+  - "Reset current level (R key or button)"
+  - "Next/previous level navigation buttons"
+  - "Responsive layout that fits common screen sizes"
+  - "Visual distinction: floor vs target, box vs box-on-target, clear player sprite"
+
+# Gemini uses these as the explicit checklist during review
+acceptance_criteria:
+  - "index.html opens in browser without errors"
+  - "Player moves in all 4 directions with arrow keys"
+  - "Box is pushed when player walks into it (if space behind box)"
+  - "Box cannot be pushed through a wall or another box"
+  - "Boxes on target cells are visually distinct"
+  - "Win condition detected and shown when all boxes reach targets"
+  - "Move counter increments correctly"
+  - "Undo (U) reverts exactly one move including box position"
+  - "Reset (R) restores level to initial state"
+  - "At least 3 levels are selectable"
+  - "No JavaScript errors in browser console"
+
+# Output expectations
+output:
+  main_file: "index.html"
+  description: "Single HTML file, open directly in browser to play"

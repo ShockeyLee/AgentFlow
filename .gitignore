@@ -1,0 +1,24 @@
+# Runtime artifacts — never commit these
+shared/*/
+shared/_*
+logs/*.log
+
+# Keep directory markers
+!shared/.gitkeep
+!logs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Config with real commands (copy from config.example.yaml)
+# Uncomment the line below if you put API keys inside config.yaml
+# config.yaml
+
+# OS
+.DS_Store
+Thumbs.db
